@@ -1,0 +1,17 @@
+{
+  "name": "構文アウトプット表",
+  "short_name": "構文表",
+  "description": "英語の構文を3段階のマスでアウトプット練習するための表",
+  "lang": "ja",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eceff5",
+  "theme_color": "#2d4a90",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

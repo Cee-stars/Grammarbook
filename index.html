@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>構文アウトプット表</title>
+<meta name="description" content="英語の構文を3段階のマスでアウトプット練習するための表">
+<meta name="theme-color" content="#2d4a90" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12151c" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="構文表">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <h1>構文アウトプット表</h1>
+    <div class="actions">
+      <button type="button" class="btn primary" id="addBtn">＋ 追加</button>
+      <button type="button" class="btn" id="openAll">すべて開く</button>
+      <details class="menu" id="menu">
+        <summary class="btn" title="その他" aria-label="その他のメニュー">⋯</summary>
+        <div class="menu-panel">
+          <button type="button" class="menu-item" id="exportBtn">バックアップを保存</button>
+          <button type="button" class="menu-item" id="importBtn">バックアップを読み込む</button>
+          <button type="button" class="menu-item" id="printBtn">印刷する</button>
+          <hr>
+          <button type="button" class="menu-item danger" id="resetBtn">最初の5項目に戻す</button>
+          <p class="menu-note" id="countNote"></p>
+        </div>
+      </details>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+  </div>
+</header>
+
+<main class="sheet">
+
+  <section class="editor" id="editor" hidden aria-labelledby="editorTitle">
+    <h2 id="editorTitle">項目を追加</h2>
+
+    <label class="field">
+      <span>型（見出し）</span>
+      <input type="text" id="fPattern" placeholder="It's 【形容詞】 how 【主語＋動詞】" autocomplete="off" autocapitalize="off">
+    </label>
+    <p class="hint">【 】で囲んだところが色付きになります。例：<code>be used to 【doing】</code></p>
+
+    <label class="field">
+      <span>意味</span>
+      <input type="text" id="fMeaning" placeholder="〜なのが 形容詞 だ（驚き・感想）" autocomplete="off">
+    </label>
+
+    <div class="field">
+      <span>マスの中身（左から順に）</span>
+      <div class="slotlist" id="slots"></div>
+    </div>
+    <div><button type="button" class="btn" id="addSlot">＋ マスを追加</button></div>
+    <p class="hint">「固定」は手順1〜3でずっと表示されるマス。「差し替え」は候補を入れるマスで、手順3では空欄になります。手順1の文は、各マスの1番目から自動で作られます。</p>
+
+    <div class="previewbox">
+      <span class="plabel">プレビュー</span>
+      <div id="preview"></div>
+    </div>
+
+    <div class="editor-actions">
+      <button type="button" class="btn primary" id="save">保存</button>
+      <button type="button" class="btn" id="cancel">キャンセル</button>
+      <span class="spacer"></span>
+      <span class="moveset" id="moveset" hidden>
+        <button type="button" class="btn" id="moveUp" title="上へ移動" aria-label="上へ移動">↑</button>
+        <button type="button" class="btn" id="moveDown" title="下へ移動" aria-label="下へ移動">↓</button>
+      </span>
+      <button type="button" class="btn danger" id="del" hidden>削除</button>
+    </div>
+  </section>
+
+  <div id="cards"></div>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+
+</main>
+
+<script src="assets/seed.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

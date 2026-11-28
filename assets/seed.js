@@ -1,0 +1,55 @@
+/* 初期データ。アプリ初回起動時だけ読み込まれ、以後は端末の保存データが使われます。
+   メニューの「最初の5項目に戻す」でここに戻せます。 */
+window.SEED_PATTERNS = [
+  {
+    id: "p1",
+    pattern: "It's 【形容詞】 how 【主語＋動詞】",
+    meaning: "〜なのが 形容詞 だ（驚き・感想）",
+    slots: [
+      { k: "f", t: "It's" },
+      { k: "v", o: ["amazing", "crazy", "funny"] },
+      { k: "f", t: "how" },
+      { k: "v", o: ["you did that", "fast he talks", "much it costs"] }
+    ]
+  },
+  {
+    id: "p2",
+    pattern: "be used to 【doing】",
+    meaning: "doing することに慣れている",
+    slots: [
+      { k: "v", o: ["I'm", "She's", "We're"] },
+      { k: "f", t: "used to" },
+      { k: "v", o: ["doing this", "working alone", "speaking English"] }
+    ]
+  },
+  {
+    id: "p3",
+    pattern: "be thinking of 【doing】",
+    meaning: "doing しようかなと思っている",
+    slots: [
+      { k: "v", o: ["I'm", "He's", "They're"] },
+      { k: "f", t: "thinking of" },
+      { k: "v", o: ["moving to Tokyo", "changing jobs", "starting a business"] }
+    ]
+  },
+  {
+    id: "p4",
+    pattern: "【主語】 makes me 【形容詞】",
+    meaning: "主語 のせいで／おかげで 形容詞 な気持ちになる",
+    slots: [
+      { k: "v", o: ["It", "That song", "This place"] },
+      { k: "f", t: "makes me" },
+      { k: "v", o: ["nervous", "happy", "sleepy"] }
+    ]
+  },
+  {
+    id: "p5",
+    pattern: "end up 【doing】",
+    meaning: "結局 doing することになる",
+    slots: [
+      { k: "v", o: ["I", "We", "She"] },
+      { k: "f", t: "ended up" },
+      { k: "v", o: ["staying home", "paying for everything", "taking the train"] }
+    ]
+  }
+];
