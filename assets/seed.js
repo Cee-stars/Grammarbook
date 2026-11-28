@@ -61,5 +61,15 @@ window.SEED_PATTERNS = [
       { k: "f", t: ", where" },
       { k: "v", o: ["I met my friend", "the restroom was dirty", "the staff were really kind"] }
     ]
+  },
+  {
+    id: "p7",
+    pattern: "場所 where 【主語＋動詞】",
+    meaning: "主語＋動詞 した 場所（どの場所かを決める。コンマなし）",
+    slots: [
+      { k: "v", o: ["I went to the station", "This is the caf\u00e9", "That's the park"] },
+      { k: "f", t: "where" },
+      { k: "v", o: ["I met my friend", "we first met", "I lost my wallet"] }
+    ]
   }
 ];
