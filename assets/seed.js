@@ -51,5 +51,15 @@ window.SEED_PATTERNS = [
       { k: "f", t: "ended up" },
       { k: "v", o: ["staying home", "paying for everything", "taking the train"] }
     ]
+  },
+  {
+    id: "p6",
+    pattern: "場所, where 【主語＋動詞】",
+    meaning: "場所 に行ったら、そこで 主語＋動詞 だった",
+    slots: [
+      { k: "v", o: ["I went to the station", "I went to the convenience store near my house", "I went to a café downtown"] },
+      { k: "f", t: ", where" },
+      { k: "v", o: ["I met my friend", "the restroom was dirty", "the staff were really kind"] }
+    ]
   }
 ];

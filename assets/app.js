@@ -89,7 +89,9 @@
       var len = s.k === "f"
         ? String(s.t || "").length
         : opts(s).concat([""]).reduce(function (m, o) { return Math.max(m, o.length + 2); }, 1);
-      return "minmax(0," + Math.max(0.45, Math.min(2.4, len / 9)).toFixed(2) + "fr)";
+      var fr = Math.max(0.45, Math.min(2.4, len / 9)).toFixed(2) + "fr";
+      /* 固定マスは中身より狭くしない。差し替えマスは何桁でも縮められるようにする */
+      return "minmax(" + (s.k === "f" ? "max-content" : "0") + "," + fr + ")";
     }).join(" ");
   }
   function withPeriod(t) {
@@ -354,7 +356,7 @@
   });
 
   /* ---------- menu: backup / restore / print / reset ---------- */
-  function closeMenu() { menuEl.removeAttribute("open"); resetArmed = false; document.getElementById("resetBtn").textContent = "最初の5項目に戻す"; }
+  function closeMenu() { menuEl.removeAttribute("open"); resetArmed = false; document.getElementById("resetBtn").textContent = "初期データに戻す"; }
   document.addEventListener("click", function (e) {
     if (!menuEl.contains(e.target)) closeMenu();
   });
@@ -405,11 +407,24 @@
     window.print();
   });
 
+  /* 初期データに増えた項目だけを、いまの項目を消さずに足す */
+  document.getElementById("mergeBtn").addEventListener("click", function () {
+    var have = {};
+    DATA.forEach(function (d) { have[d.id] = true; });
+    var fresh = seed().filter(function (s) { return !have[s.id]; });
+    closeMenu();
+    if (!fresh.length) { say("新しい項目はありません"); return; }
+    DATA = DATA.concat(fresh);
+    renderCards();
+    save();
+    say(fresh.length + " 項目を追加しました");
+  });
+
   document.getElementById("resetBtn").addEventListener("click", function () {
     var btn = document.getElementById("resetBtn");
     if (!resetArmed) {
       resetArmed = true;
-      btn.textContent = "もう一度押すと元に戻る";
+      btn.textContent = "もう一度押すと初期データに戻る";
       return;
     }
     DATA = seed();
