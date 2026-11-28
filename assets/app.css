@@ -30,6 +30,8 @@
   --hatch:#2b313e; --danger:#e08b94; --bar:rgba(18,21,28,.86);
 }
 *{box-sizing:border-box}
+/* 作者スタイルの display が UA の [hidden] を上書きしてしまうのを防ぐ */
+[hidden]{display:none !important}
 html,body{min-height:100%}
 body{
   margin:0;
