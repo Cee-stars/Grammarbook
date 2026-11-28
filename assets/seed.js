@@ -71,5 +71,15 @@ window.SEED_PATTERNS = [
       { k: "f", t: "where" },
       { k: "v", o: ["I met my friend", "we first met", "I lost my wallet"] }
     ]
+  },
+  {
+    id: "p8",
+    pattern: "物, which 【動詞】",
+    meaning: "その 物 が…だった（which が主語の代わり）",
+    slots: [
+      { k: "v", o: ["I drank some water", "I bought a new jacket", "I'm reading a grammar book"] },
+      { k: "f", t: ", which" },
+      { k: "v", o: ["was really good", "was a bit expensive", "is really difficult"] }
+    ]
   }
 ];

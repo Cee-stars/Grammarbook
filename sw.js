@@ -1,5 +1,5 @@
 /* オフラインで動かすためのキャッシュ。ファイルを更新したら VERSION を上げる。 */
-var VERSION = "v4";
+var VERSION = "v5";
 var CACHE = "grammarbook-" + VERSION;
 var SHELL = [
   "./",
