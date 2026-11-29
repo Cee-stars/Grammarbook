@@ -2,7 +2,7 @@
   "use strict";
 
   var KEY = "grammarbook.patterns.v1";
-  var BUILD = "v10";
+  var BUILD = "v11";
 
   var DATA = load();
 
@@ -23,6 +23,7 @@
   var draft = null;      // 編集中のマス構成
   var delArmed = false;
   var resetArmed = false;
+  var mergeArmed = false;
 
   /* ---------- data ---------- */
   function seed() {
@@ -357,7 +358,13 @@
   });
 
   /* ---------- menu: backup / restore / print / reset ---------- */
-  function closeMenu() { menuEl.removeAttribute("open"); resetArmed = false; document.getElementById("resetBtn").textContent = "初期データに戻す"; }
+  function closeMenu() {
+    menuEl.removeAttribute("open");
+    resetArmed = false;
+    mergeArmed = false;
+    document.getElementById("resetBtn").textContent = "初期データに戻す";
+    document.getElementById("mergeBtn").textContent = "初期の項目を最新にする";
+  }
   document.addEventListener("click", function (e) {
     if (!menuEl.contains(e.target)) closeMenu();
   });
@@ -428,17 +435,37 @@
     window.print();
   });
 
-  /* 初期データに増えた項目だけを、いまの項目を消さずに足す */
+  /* 初期データ側の項目を最新の内容に置き換え、足りないものを足す。
+     自分で作った項目（初期データに無い id）はそのまま残す。 */
   document.getElementById("mergeBtn").addEventListener("click", function () {
+    var btn = document.getElementById("mergeBtn");
+    if (!mergeArmed) {
+      mergeArmed = true;
+      btn.textContent = "もう一度押すと更新（編集した分は戻ります）";
+      return;
+    }
+    var list = seed();
+    var byId = {};
+    list.forEach(function (s) { byId[s.id] = s; });
+
+    var changed = 0;
+    DATA = DATA.map(function (d) {
+      var s = byId[d.id];
+      if (!s) return d;
+      if (JSON.stringify(s) !== JSON.stringify(d)) changed++;
+      return s;
+    });
+
     var have = {};
     DATA.forEach(function (d) { have[d.id] = true; });
-    var fresh = seed().filter(function (s) { return !have[s.id]; });
+    var added = list.filter(function (s) { return !have[s.id]; });
+    DATA = DATA.concat(added);
+
     closeMenu();
-    if (!fresh.length) { say("新しい項目はありません"); return; }
-    DATA = DATA.concat(fresh);
     renderCards();
+    if (!changed && !added.length) { say("変わった項目はありません"); return; }
     save();
-    say(fresh.length + " 項目を追加しました");
+    say("更新 " + changed + " 件 ・ 追加 " + added.length + " 件");
   });
 
   document.getElementById("resetBtn").addEventListener("click", function () {

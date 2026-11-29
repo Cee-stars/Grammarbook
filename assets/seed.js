@@ -87,8 +87,8 @@ window.SEED_PATTERNS = [
     pattern: "【Doing ...】＋【動詞】",
     meaning: "doing することは…だ（doing のかたまりが主語）",
     slots: [
-      { k: "v", o: ["Running every morning", "Learning English", "Making a watch face"] },
-      { k: "v", o: ["is good for your health", "takes time", "is fun"] }
+      { k: "v", o: ["Learning English", "Running every morning", "Making a watch face"] },
+      { k: "v", o: ["takes time", "is fun", "is harder than it looks"] }
     ]
   },
   {
@@ -96,9 +96,9 @@ window.SEED_PATTERNS = [
     pattern: "動詞＋【人】＋【doing】",
     meaning: "人 が doing するのを…（doing する人を前に置く）",
     slots: [
-      { k: "v", o: ["Do you mind", "I appreciate", "I can't imagine"] },
-      { k: "v", o: ["me", "you", "my dad"] },
-      { k: "v", o: ["sitting here?", "helping me", "dancing"] }
+      { k: "v", o: ["I appreciate", "I can't imagine", "I remember"] },
+      { k: "v", o: ["you", "my dad", "Tom"] },
+      { k: "v", o: ["helping me", "saying that", "coming along"] }
     ]
   },
   {
@@ -108,7 +108,7 @@ window.SEED_PATTERNS = [
     slots: [
       { k: "v", o: ["I'm proud of", "He admitted", "I'm ashamed of"] },
       { k: "f", t: "having" },
-      { k: "v", o: ["finished the marathon", "lied to me", "been late for work"] }
+      { k: "v", o: ["said no", "kept it a secret", "done it alone"] }
     ]
   }
 ];
