@@ -437,8 +437,19 @@
   renderCards();
 
   if ("serviceWorker" in navigator) {
+    /* 新しい service worker が引き継いだら一度だけ読み直して、
+       更新したファイルをその場で反映する */
+    var hadController = !!navigator.serviceWorker.controller;
+    var reloading = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!hadController || reloading) return;
+      reloading = true;
+      location.reload();
+    });
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js").catch(function () {});
+      navigator.serviceWorker.register("sw.js").then(function (reg) {
+        reg.update();
+      }).catch(function () {});
     });
   }
 })();

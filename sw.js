@@ -1,5 +1,5 @@
 /* オフラインで動かすためのキャッシュ。ファイルを更新したら VERSION を上げる。 */
-var VERSION = "v6";
+var VERSION = "v8";
 var CACHE = "grammarbook-" + VERSION;
 var SHELL = [
   "./",
@@ -51,15 +51,20 @@ self.addEventListener("fetch", function (e) {
     return;
   }
 
-  /* 自サイト: キャッシュ優先、裏で更新 */
+  /* 自サイト: ネットワーク優先。つながらないときだけキャッシュを使う。
+     キャッシュ優先にすると、更新した項目が端末に届かないため。 */
   e.respondWith(
-    caches.match(req).then(function (hit) {
-      var net = fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        return res;
-      }).catch(function () { return hit || caches.match("./index.html"); });
-      return hit || net;
+    /* no-store でブラウザの HTTP キャッシュを通さない。通すと、更新した
+       ファイルが最大10分間ふるいまま返ってくる（Pages の max-age=600）。
+       控えは下の caches に自分で持つので、オフラインは効いたまま。 */
+    fetch(req, { cache: "no-store" }).then(function (res) {
+      var copy = res.clone();
+      caches.open(CACHE).then(function (c) { c.put(req, copy); });
+      return res;
+    }).catch(function () {
+      return caches.match(req).then(function (hit) {
+        return hit || caches.match("./index.html");
+      });
     })
   );
 });
