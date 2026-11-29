@@ -81,5 +81,14 @@ window.SEED_PATTERNS = [
       { k: "f", t: ", which" },
       { k: "v", o: ["was really good", "was a bit expensive", "is really difficult"] }
     ]
+  },
+  {
+    id: "p9",
+    pattern: "【Doing ...】＋【動詞】",
+    meaning: "doing することは…だ（doing のかたまりが主語）",
+    slots: [
+      { k: "v", o: ["Running every morning", "Learning English", "Making a watch face"] },
+      { k: "v", o: ["is good for your health", "takes time", "is fun"] }
+    ]
   }
 ];
