@@ -90,5 +90,15 @@ window.SEED_PATTERNS = [
       { k: "v", o: ["Running every morning", "Learning English", "Making a watch face"] },
       { k: "v", o: ["is good for your health", "takes time", "is fun"] }
     ]
+  },
+  {
+    id: "p10",
+    pattern: "動詞＋【人】＋【doing】",
+    meaning: "人 が doing するのを…（doing する人を前に置く）",
+    slots: [
+      { k: "v", o: ["Do you mind", "I appreciate", "I can't imagine"] },
+      { k: "v", o: ["me", "you", "my dad"] },
+      { k: "v", o: ["sitting here?", "helping me", "dancing"] }
+    ]
   }
 ];

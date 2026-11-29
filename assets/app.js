@@ -2,6 +2,7 @@
   "use strict";
 
   var KEY = "grammarbook.patterns.v1";
+  var BUILD = "v9";
 
   var DATA = load();
 
@@ -61,7 +62,7 @@
     }, 4000);
   }
   function updateCount() {
-    countNote.textContent = DATA.length + " 項目";
+    countNote.textContent = DATA.length + " 項目 ・ ビルド " + BUILD;
   }
 
   /* ---------- helpers ---------- */
@@ -400,6 +401,26 @@
       importFile.value = "";
     };
     reader.readAsText(f);
+  });
+
+  /* 端末に残った古いファイルを捨てて読み直す。項目のデータは消さない */
+  document.getElementById("updateBtn").addEventListener("click", function () {
+    closeMenu();
+    say("最新にしています…");
+    var jobs = [];
+    if (window.caches) {
+      jobs.push(caches.keys().then(function (ks) {
+        return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+      }));
+    }
+    if (navigator.serviceWorker) {
+      jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
+        return Promise.all(rs.map(function (r) { return r.unregister(); }));
+      }));
+    }
+    Promise.all(jobs).catch(function () {}).then(function () {
+      location.replace(location.pathname + "?r=" + Date.now());
+    });
   });
 
   document.getElementById("printBtn").addEventListener("click", function () {
