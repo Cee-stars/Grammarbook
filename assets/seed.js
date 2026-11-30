@@ -110,5 +110,15 @@ window.SEED_PATTERNS = [
       { k: "f", t: "having" },
       { k: "v", o: ["said no", "kept it a secret", "done it alone"] }
     ]
+  },
+  {
+    id: "p12",
+    pattern: "being ＋【過去分詞】",
+    meaning: "人が doing されることを…",
+    slots: [
+      { k: "v", o: ["I hate", "I'm afraid of", "I remember"] },
+      { k: "f", t: "being" },
+      { k: "v", o: ["told what to do", "laughed at", "left out"] }
+    ]
   }
 ];
