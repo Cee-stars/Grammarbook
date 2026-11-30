@@ -120,5 +120,15 @@ window.SEED_PATTERNS = [
       { k: "f", t: "being" },
       { k: "v", o: ["told what to do", "laughed at", "left out"] }
     ]
+  },
+  {
+    id: "p13",
+    pattern: "having been ＋【過去分詞】",
+    meaning: "人が doing されたことを…",
+    slots: [
+      { k: "v", o: ["I'm angry about", "He denied", "I remember"] },
+      { k: "f", t: "having been" },
+      { k: "v", o: ["left out", "lied to", "blamed for it"] }
+    ]
   }
 ];

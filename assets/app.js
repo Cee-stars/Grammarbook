@@ -2,7 +2,7 @@
   "use strict";
 
   var KEY = "grammarbook.patterns.v1";
-  var BUILD = "v13";
+  var BUILD = "v14";
 
   var DATA = load();
 
