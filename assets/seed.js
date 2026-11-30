@@ -104,7 +104,7 @@ window.SEED_PATTERNS = [
   {
     id: "p11",
     pattern: "having ＋【過去分詞】",
-    meaning: "「過去分詞 したこと」（主節より前のこと）。be proud of / admit / be ashamed of / deny / regret などの後ろで使う",
+    meaning: "人が doing したことを…",
     slots: [
       { k: "v", o: ["I'm proud of", "He admitted", "I'm ashamed of"] },
       { k: "f", t: "having" },
