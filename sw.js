@@ -1,16 +1,16 @@
 /* オフラインで動かすためのキャッシュ。ファイルを更新したら VERSION を上げる。 */
-var VERSION = "v14";
+var VERSION = "v15";
 var CACHE = "grammarbook-" + VERSION;
 var SHELL = [
   "./",
   "./index.html",
-  "./assets/app.css?v=14",
-  "./assets/app.js?v=14",
-  "./assets/seed.js?v=14",
-  "./manifest.webmanifest?v=14",
-  "./assets/icon-192.png?v=14",
+  "./assets/app.css?v=15",
+  "./assets/app.js?v=15",
+  "./assets/seed.js?v=15",
+  "./manifest.webmanifest?v=15",
+  "./assets/icon-192.png?v=15",
   "./assets/icon-512.png",
-  "./assets/apple-touch-icon.png?v=14"
+  "./assets/apple-touch-icon.png?v=15"
 ];
 
 self.addEventListener("install", function (e) {

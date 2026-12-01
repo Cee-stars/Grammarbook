@@ -130,5 +130,35 @@ window.SEED_PATTERNS = [
       { k: "f", t: "having been" },
       { k: "v", o: ["left out", "lied to", "blamed for it"] }
     ]
+  },
+  {
+    id: "p14",
+    pattern: "seem to have ＋【過去分詞】",
+    meaning: "人が doing したようだ",
+    slots: [
+      { k: "v", o: ["He seems", "She seems", "They seem"] },
+      { k: "f", t: "to have" },
+      { k: "v", o: ["forgotten about it", "moved out", "lost interest"] }
+    ]
+  },
+  {
+    id: "p15",
+    pattern: "be said to have ＋【過去分詞】",
+    meaning: "人が doing したと言われている",
+    slots: [
+      { k: "v", o: ["He is said", "She is said", "They are said"] },
+      { k: "f", t: "to have" },
+      { k: "v", o: ["written the book", "lived abroad", "built the temple"] }
+    ]
+  },
+  {
+    id: "p16",
+    pattern: "be said to have been ＋【過去分詞】",
+    meaning: "人が doing されたと言われている",
+    slots: [
+      { k: "v", o: ["He is said", "She is said", "They are said"] },
+      { k: "f", t: "to have been" },
+      { k: "v", o: ["born in Kyoto", "raised abroad", "trained by a master"] }
+    ]
   }
 ];
