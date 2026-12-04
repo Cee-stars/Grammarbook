@@ -160,5 +160,16 @@ window.SEED_PATTERNS = [
       { k: "f", t: "to have been" },
       { k: "v", o: ["born in Kyoto", "raised abroad", "trained by a master"] }
     ]
+  },
+  {
+    id: "p17",
+    pattern: "be made to ＋【動詞】 by 【人】",
+    meaning: "人に 〜させられた",
+    slots: [
+      { k: "v", o: ["I was", "He was", "She was"] },
+      { k: "f", t: "made to" },
+      { k: "v", o: ["wait for an hour", "do it again", "apologize"] },
+      { k: "v", o: ["by my mom", "by my boss", "by the teacher"] }
+    ]
   }
 ];

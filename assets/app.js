@@ -2,7 +2,7 @@
   "use strict";
 
   var KEY = "grammarbook.patterns.v1";
-  var BUILD = "v15";
+  var BUILD = "v16";
 
   var DATA = load();
 
@@ -92,8 +92,9 @@
         ? String(s.t || "").length
         : opts(s).concat([""]).reduce(function (m, o) { return Math.max(m, o.length + 2); }, 1);
       var fr = Math.max(0.45, Math.min(2.4, len / 9)).toFixed(2) + "fr";
-      /* 固定マスは中身より狭くしない。差し替えマスは何桁でも縮められるようにする */
-      return "minmax(" + (s.k === "f" ? "max-content" : "0") + "," + fr + ")";
+      /* 固定マスは中身より狭くしない。差し替えマスは一番長い単語の幅までは
+         縮めてよいが、それ以下にすると番号や文字が切れる（320px の4列） */
+      return "minmax(" + (s.k === "f" ? "max-content" : "min-content") + "," + fr + ")";
     }).join(" ");
   }
   function withPeriod(t) {
