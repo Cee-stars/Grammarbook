@@ -171,5 +171,38 @@ window.SEED_PATTERNS = [
       { k: "v", o: ["wait for an hour", "do it again", "apologize"] },
       { k: "v", o: ["by my mom", "by my boss", "by the teacher"] }
     ]
+  },
+  {
+    id: "p18",
+    pattern: "helped ＋【人】＋【動詞】",
+    meaning: "人が 〜するのを手伝った",
+    slots: [
+      { k: "v", o: ["He", "My mom", "The teacher"] },
+      { k: "f", t: "helped" },
+      { k: "v", o: ["me", "my brother", "my friend"] },
+      { k: "v", o: ["carry the box", "clean the room", "finish the work"] }
+    ]
+  },
+  {
+    id: "p19",
+    pattern: "had better ＋【動詞】",
+    meaning: "〜したほうがいい",
+    slots: [
+      { k: "v", o: ["You", "We", "He"] },
+      { k: "f", t: "had better" },
+      { k: "v", o: ["go to bed", "leave", "see a doctor"] },
+      { k: "v", o: ["now", "soon", "right away"] }
+    ]
+  },
+  {
+    id: "p20",
+    pattern: "would rather ＋【動詞】",
+    meaning: "むしろ 〜したい",
+    slots: [
+      { k: "v", o: ["I", "We", "They"] },
+      { k: "f", t: "would rather" },
+      { k: "v", o: ["stay home", "walk", "eat alone"] },
+      { k: "v", o: ["today", "tonight", "this weekend"] }
+    ]
   }
 ];
