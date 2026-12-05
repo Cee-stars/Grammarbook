@@ -216,5 +216,17 @@ window.SEED_PATTERNS = [
       { k: "f", t: "me" },
       { k: "v", o: ["how to use this", "what to bring", "where to put it"] }
     ]
+  },
+  {
+    id: "p22",
+    pattern: "have enough ＋【名詞】＋ to ＋【動詞】",
+    meaning: "〜するだけの … がある／ない",
+    slots: [
+      { k: "v", o: ["I don't have", "We don't have", "They have"] },
+      { k: "f", t: "enough" },
+      { k: "v", o: ["money", "time", "energy"] },
+      { k: "f", t: "to" },
+      { k: "v", o: ["go on a trip", "start a new hobby", "move to Tokyo"] }
+    ]
   }
 ];
