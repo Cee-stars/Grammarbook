@@ -204,5 +204,17 @@ window.SEED_PATTERNS = [
       { k: "v", o: ["stay home", "walk", "eat alone"] },
       { k: "v", o: ["today", "tonight", "this weekend"] }
     ]
+  },
+  {
+    id: "p21",
+    pattern: "依頼 ＋【動詞】＋ me ＋【疑問詞 to 動詞】",
+    meaning: "〜を教えて／見せてくれますか",
+    end: "?",
+    slots: [
+      { k: "v", o: ["Can you", "Could you", "Will you"] },
+      { k: "v", o: ["show", "tell", "remind"] },
+      { k: "f", t: "me" },
+      { k: "v", o: ["how to use this", "what to bring", "where to put it"] }
+    ]
   }
 ];

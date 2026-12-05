@@ -2,7 +2,7 @@
   "use strict";
 
   var KEY = "grammarbook.patterns.v1";
-  var BUILD = "v17";
+  var BUILD = "v18";
 
   var DATA = load();
 
@@ -97,9 +97,10 @@
       return "minmax(" + (s.k === "f" ? "max-content" : "min-content") + "," + fr + ")";
     }).join(" ");
   }
-  function withPeriod(t) {
+  /* 疑問文の項目は item.end に "?" を持たせる。持っていなければ "." */
+  function withPeriod(t, mark) {
     t = String(t || "").trim();
-    return (t === "" || /[.!?]$/.test(t)) ? t : t + ".";
+    return (t === "" || /[.!?]$/.test(t)) ? t : t + (mark === "?" ? "?" : ".");
   }
 
   /* ---------- rendering ---------- */
@@ -107,7 +108,7 @@
     var last = item.slots.length - 1;
     var cells = item.slots.map(function (s, i) {
       var t = s.k === "f" ? s.t : (opts(s)[0] || "");
-      if (i === last) t = withPeriod(t);
+      if (i === last) t = withPeriod(t, item.end);
       return '<div class="cell">' + esc(t) + "</div>";
     }).join("");
     return '<div class="frame" style="--cols:' + colsFor(item) + '">' + cells + "</div>";
@@ -201,7 +202,10 @@
     return -1;
   }
   function currentItem() {
-    return {
+    /* 文末記号は編集画面に出していないので、編集中の項目から引き継ぐ。
+       引き継がないと ? が . に化ける */
+    var prev = editingId ? DATA[indexOfId(editingId)] : null;
+    var item = {
       id: editingId || "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
       pattern: fPattern.value.trim(),
       meaning: fMeaning.value.trim(),
@@ -211,6 +215,8 @@
           : { k: "v", o: (s.o || []).map(function (x) { return String(x || "").trim(); }) };
       })
     };
+    if (prev && prev.end) item.end = prev.end;
+    return item;
   }
   function renderPreview() {
     var it = currentItem();
