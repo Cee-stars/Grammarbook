@@ -2,7 +2,7 @@
   "use strict";
 
   var KEY = "grammarbook.patterns.v1";
-  var BUILD = "v19";
+  var BUILD = "v20";
 
   var DATA = load();
 
@@ -92,12 +92,16 @@
         ? String(s.t || "").length
         : opts(s).concat([""]).reduce(function (m, o) { return Math.max(m, o.length + 2); }, 1);
       var fr = Math.max(0.45, Math.min(2.4, len / 9)).toFixed(2) + "fr";
-      /* 固定マスは中身より狭くしない。差し替えマスは一番長い単語の幅までは
-         縮めてよいが、それ以下にすると番号や文字が切れる（320px の4列） */
-      return "minmax(" + (s.k === "f" ? "max-content" : "min-content") + "," + fr + ")";
+      /* どのマスも、一番長い単語の幅までなら縮めてよい。それ以下にすると
+         番号や文字が切れる（320px の4〜5列） */
+      return "minmax(" + (s.k === "f" && !isLongFixed(s) ? "max-content" : "min-content") + "," + fr + ")";
     }).join(" ");
   }
   /* 疑問文の項目は item.end に "?" を持たせる。持っていなければ "." */
+  /* 13文字以上の固定句は一行に収まらないことがあるので折り返しを許す */
+  function isLongFixed(s) { return String(s.t || "").length >= 13; }
+  function fixedClass(s) { return "cell fixed" + (isLongFixed(s) ? " wrap" : ""); }
+
   function withPeriod(t, mark) {
     t = String(t || "").trim();
     return (t === "" || /[.!?]$/.test(t)) ? t : t + (mark === "?" ? "?" : ".");
@@ -118,7 +122,7 @@
     item.slots.forEach(function (s, i) {
       var col = i + 1;
       if (s.k === "f") {
-        out += '<div class="cell fixed" style="grid-column:' + col + ";grid-row:1 / span " + rows + '">' + esc(s.t) + "</div>";
+        out += '<div class="' + fixedClass(s) + '" style="grid-column:' + col + ";grid-row:1 / span " + rows + '">' + esc(s.t) + "</div>";
       } else {
         var o = opts(s);
         for (var r = 0; r < rows; r++) {
@@ -132,7 +136,7 @@
   function frameThree(item) {
     var cells = item.slots.map(function (s) {
       return s.k === "f"
-        ? '<div class="cell fixed">' + esc(s.t) + "</div>"
+        ? '<div class="' + fixedClass(s) + '">' + esc(s.t) + "</div>"
         : '<div class="cell blank"></div>';
     }).join("");
     return '<div class="frame" style="--cols:' + colsFor(item) + '">' + cells + "</div>";

@@ -228,5 +228,16 @@ window.SEED_PATTERNS = [
       { k: "f", t: "to" },
       { k: "v", o: ["go on a trip", "start a new hobby", "move to Tokyo"] }
     ]
+  },
+  {
+    id: "p23",
+    pattern: "To be honest, ＋【主語】＋【動詞句】＋【時】",
+    meaning: "正直に言うと、〜",
+    slots: [
+      { k: "f", t: "To be honest," },
+      { k: "v", o: ["I", "my boss", "he"] },
+      { k: "v", o: ["didn't finish the report", "didn't read the email", "didn't eat the cake"] },
+      { k: "v", o: ["last night", "yesterday", "this morning"] }
+    ]
   }
 ];
