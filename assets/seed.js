@@ -239,5 +239,26 @@ window.SEED_PATTERNS = [
       { k: "v", o: ["didn't finish the report", "didn't read the email", "didn't eat the cake"] },
       { k: "v", o: ["last night", "yesterday", "this morning"] }
     ]
+  },
+  {
+    id: "p24",
+    pattern: "【名詞】＋【doing ...】＋ is my ＋【関係】",
+    meaning: "〜している人は私の … です",
+    slots: [
+      { k: "v", o: ["The man", "The woman", "The person"] },
+      { k: "v", o: ["talking with the teacher", "sitting by the window", "waiting at the station"] },
+      { k: "f", t: "is my" },
+      { k: "v", o: ["friend", "neighbor", "coworker"] }
+    ]
+  },
+  {
+    id: "p25",
+    pattern: "I have a ＋【名詞】＋【過去分詞 ...】",
+    meaning: "〜された … を持っている",
+    slots: [
+      { k: "f", t: "I have a" },
+      { k: "v", o: ["bag", "watch", "jacket"] },
+      { k: "v", o: ["made in Italy", "bought in Tokyo", "given by my father"] }
+    ]
   }
 ];
