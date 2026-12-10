@@ -2,7 +2,7 @@
   "use strict";
 
   var KEY = "grammarbook.patterns.v1";
-  var BUILD = "v21";
+  var BUILD = "v22";
 
   var DATA = load();
 
@@ -100,7 +100,7 @@
   /* 疑問文の項目は item.end に "?" を持たせる。持っていなければ "." */
   /* 13文字以上の固定句は一行に収まらないことがあるので折り返しを許す */
   function isLongFixed(s) { return String(s.t || "").length >= 13; }
-  function fixedClass(s) { return "cell fixed" + (isLongFixed(s) ? " wrap" : ""); }
+  function fixedClass(s) { return "cell fixed" + (isLongFixed(s) ? " soft" : ""); }
 
   function withPeriod(t, mark) {
     t = String(t || "").trim();

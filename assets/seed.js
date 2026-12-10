@@ -260,5 +260,16 @@ window.SEED_PATTERNS = [
       { k: "v", o: ["bag", "watch", "jacket"] },
       { k: "v", o: ["made in Italy", "bought in Tokyo", "given by my father"] }
     ]
+  },
+  {
+    id: "p26",
+    pattern: "Having ＋【過去分詞】, ＋【主語】＋【動詞句】",
+    meaning: "〜してから、S は … した",
+    slots: [
+      { k: "f", t: "Having" },
+      { k: "v", o: ["finished work,", "eaten dinner,", "taken a shower,"] },
+      { k: "v", o: ["I", "my brother", "she"] },
+      { k: "v", o: ["went to the gym", "watched a movie", "went to bed"] }
+    ]
   }
 ];
