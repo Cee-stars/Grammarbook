@@ -2,7 +2,7 @@
   "use strict";
 
   var KEY = "grammarbook.patterns.v1";
-  var BUILD = "v22";
+  var BUILD = "v23";
 
   var DATA = load();
 
@@ -87,6 +87,7 @@
     return n;
   }
   function colsFor(item) {
+    var soft = softFixed(item);
     return item.slots.map(function (s) {
       var len = s.k === "f"
         ? String(s.t || "").length
@@ -94,14 +95,19 @@
       var fr = Math.max(0.45, Math.min(2.4, len / 9)).toFixed(2) + "fr";
       /* どのマスも、一番長い単語の幅までなら縮めてよい。それ以下にすると
          番号や文字が切れる（320px の4〜5列） */
-      return "minmax(" + (s.k === "f" && !isLongFixed(s) ? "max-content" : "min-content") + "," + fr + ")";
+      return "minmax(" + (s.k === "f" && !soft ? "max-content" : "min-content") + "," + fr + ")";
     }).join(" ");
   }
-  /* 疑問文の項目は item.end に "?" を持たせる。持っていなければ "." */
-  /* 13文字以上の固定句は一行に収まらないことがあるので折り返しを許す */
-  function isLongFixed(s) { return String(s.t || "").length >= 13; }
-  function fixedClass(s) { return "cell fixed" + (isLongFixed(s) ? " soft" : ""); }
+  /* 固定句の合計が13文字以上の表は、一行ずつでは横幅に収まらないことが
+     ある。その表に限り、固定マスを単語の間で折り返してよいことにする */
+  function softFixed(item) {
+    var n = 0;
+    item.slots.forEach(function (s) { if (s.k === "f") n += String(s.t || "").length; });
+    return n >= 13;
+  }
+  function fixedClass(item) { return "cell fixed" + (softFixed(item) ? " soft" : ""); }
 
+  /* 疑問文の項目は item.end に "?" を持たせる。持っていなければ "." */
   function withPeriod(t, mark) {
     t = String(t || "").trim();
     return (t === "" || /[.!?]$/.test(t)) ? t : t + (mark === "?" ? "?" : ".");
@@ -122,7 +128,7 @@
     item.slots.forEach(function (s, i) {
       var col = i + 1;
       if (s.k === "f") {
-        out += '<div class="' + fixedClass(s) + '" style="grid-column:' + col + ";grid-row:1 / span " + rows + '">' + esc(s.t) + "</div>";
+        out += '<div class="' + fixedClass(item) + '" style="grid-column:' + col + ";grid-row:1 / span " + rows + '">' + esc(s.t) + "</div>";
       } else {
         var o = opts(s);
         for (var r = 0; r < rows; r++) {
@@ -136,7 +142,7 @@
   function frameThree(item) {
     var cells = item.slots.map(function (s) {
       return s.k === "f"
-        ? '<div class="' + fixedClass(s) + '">' + esc(s.t) + "</div>"
+        ? '<div class="' + fixedClass(item) + '">' + esc(s.t) + "</div>"
         : '<div class="cell blank"></div>';
     }).join("");
     return '<div class="frame" style="--cols:' + colsFor(item) + '">' + cells + "</div>";

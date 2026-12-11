@@ -271,5 +271,16 @@ window.SEED_PATTERNS = [
       { k: "v", o: ["I", "my brother", "she"] },
       { k: "v", o: ["went to the gym", "watched a movie", "went to bed"] }
     ]
+  },
+  {
+    id: "p27",
+    pattern: "Judging from ＋【名詞】, he must have ＋【過去分詞】",
+    meaning: "〜から判断すると、…したに違いない",
+    slots: [
+      { k: "f", t: "Judging from" },
+      { k: "v", o: ["his smile,", "his face,", "his voice,"] },
+      { k: "f", t: "he must have" },
+      { k: "v", o: ["won the game", "heard the news", "had a good day"] }
+    ]
   }
 ];
