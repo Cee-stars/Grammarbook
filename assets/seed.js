@@ -282,5 +282,16 @@ window.SEED_PATTERNS = [
       { k: "f", t: "he must have" },
       { k: "v", o: ["won the game", "heard the news", "had a good day"] }
     ]
+  },
+  {
+    id: "p28",
+    pattern: "【主語】＋【動詞】＋ with his ＋【O ＋ 過去分詞】",
+    meaning: "O を〜した状態で、S は … した",
+    slots: [
+      { k: "v", o: ["He", "My dad", "The man"] },
+      { k: "v", o: ["sat", "listened", "waited"] },
+      { k: "f", t: "with his" },
+      { k: "v", o: ["eyes closed", "arms folded", "legs crossed"] }
+    ]
   }
 ];
